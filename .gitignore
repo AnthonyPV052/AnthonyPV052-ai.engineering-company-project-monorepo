@@ -35,3 +35,6 @@ data/raw/
 !data/raw/*.csv
 !data/raw/*.json
 !data/raw/README*
+
+# Internal planning documents (not for public repo)
+REORGANIZATION.md
