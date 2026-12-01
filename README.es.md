@@ -1,62 +1,191 @@
-# Proyecto de Compañía - Ingeniería de IA — Plantilla para estudiantes
+# 🏢 Plataforma de Operaciones Empresariales con IA
 
+[![Python](https://img.shields.io/badge/Python-3.12+-blue)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-green)](https://fastapi.tiangolo.com)
+[![Next.js](https://img.shields.io/badge/Next.js-16-purple)](https://nextjs.org)
 [![4Geeks Academy](https://img.shields.io/badge/4Geeks-Academy-blue)](https://4geeksacademy.com)
-[![AI Engineering](https://img.shields.io/badge/track-AI%20Engineering-green)](https://4geeksacademy.com/es/programas-de-carrera/ingenieria-ia)
 
-_Plantilla base para proyectos transversales del Programa de Carrera en Ingeniería de IA — 4Geeks Academy._
+**Monorepo full-stack que demuestra sistemas empresariales aumentados con IA** — desde agentes inteligentes y pipelines RAG hasta paneles de operaciones en tiempo real y gestión de proveedores. Construido para la cadena de restaurantes **Brasaland** como proyecto final del programa de Ingeniería en IA de 4Geeks Academy.
 
-_Las instrucciones están [disponibles en inglés](./README.md)._
-
----
-
-## Propósito
-
-Este repositorio es la **plantilla de inicio** para los proyectos transversales. Trabajarás con escenarios de empresas reales (Brasaland, TrackFlow, Nexova) construyendo entregables que se corresponden con los hitos del curso (Web, Programación, Backend, Telemetría, RAG, Agentes, Workflows, Tiempo real).
-
-- Crea una plantilla a partir de este repositorio.
-- Reemplaza el `CONTEXT.md` placeholder por el contexto de tu empresa asignada.
-- Usa `skills/` y los `README.md` por carpeta como guía de trabajo.
+> _English version available in [README.md](./README.md)._
 
 ---
 
-## Estado actual de la plantilla
+## 📋 Contenido
 
-Actualmente el repositorio ofrece una **estructura base de carpetas y documentación**, pero todavía no incluye aplicaciones ejecutables ni scripts globales en la raíz.
-
-- `CONTEXT.md` es un placeholder y debe sustituirse por el contexto de la empresa asignada.
-- No existe todavía un `AGENTS.md` en la raíz.
-- Existe metadata del paquete compartido en `packages/shared/package.json` (`@repo/shared-types`), pero aún no hay runner de workspace en raíz.
+- [¿Qué es?](#-qué-es)
+- [El Problema](#-el-problema)
+- [La Solución](#-la-solución)
+- [Stack Tecnológico](#-stack-tecnológico)
+- [Arquitectura](#-arquitectura)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Inicio Rápido](#-inicio-rápido)
+- [Documentación](#-documentación)
+- [Capturas](#-capturas)
+- [Demo](#-demo)
+- [Roadmap](#-roadmap)
 
 ---
 
-## Estructura del repositorio
+## 🎯 ¿Qué Es?
 
-```text
-ai-engineering-company-project-template/
-├── README.md
-├── README.es.md
-├── CONTEXT.md                # Placeholder a reemplazar con el contexto asignado
-├── agents/                   # Patrones/plantillas de agentes y documentación de tools
-├── apps/                     # Aplicaciones del producto (web, APIs, dashboards)
-├── data/                     # raw, process, pipelines, eval
-├── docs/                     # Documentación de proyecto y arquitectura
-├── packages/
-│   └── shared/               # Paquete compartido (@repo/shared-types)
-├── scripts/                  # Convenciones/documentación de scripts
-├── shared/                   # Recursos/convenciones compartidas a nivel repo
-├── skills/                   # Skills reutilizables para agentes
-└── workflows/                # Documentación de automatizaciones/orquestación
+Este repositorio es un **proyecto final de Ingeniería en IA** que construye una plataforma completa de operaciones internas para **Brasaland**, una cadena de 14 restaurantes que opera en Colombia y Florida.
+
+Demuestra **integración de IA de punta a punta** en un contexto empresarial real:
+
+- 🤖 **Agentes de IA** que asisten en operaciones, gestión de proveedores y servicio al cliente
+- 🧠 **Pipelines RAG (Retrieval-Augmented Generation)** que fundamentan respuestas de IA en conocimiento empresarial
+- 🔄 **Automatización de flujos** para seguimiento de incidencias, reportes y notificaciones
+- 📊 **Analítica predictiva** para pronósticos de ventas y planificación operativa
+- 🖥️ **Aplicaciones full-stack** — frontends Next.js, backends FastAPI, sistemas de eventos en tiempo real
+- 🔒 **Seguridad de nivel empresarial** con telemetría y auditoría
+
+> Este no es un proyecto de juguete. Simula la complejidad de sistemas de IA en producción desplegados en una empresa real.
+
+---
+
+## ❓ El Problema
+
+**Brasaland** creció de un restaurante a 14 ubicaciones en dos países — pero sus operaciones aún se manejaban con WhatsApp, hojas de cálculo y llamadas manuales.
+
+La empresa necesitaba una **plataforma centralizada aumentada con IA** — no solo otro panel, sino un sistema que pudiera razonar, aprender y automatizar.
+
+---
+
+## ✅ La Solución
+
+| Capacidad | Implementación |
+|-----------|---------------|
+| 🏷️ **Gestor Centralizado de Incidencias** | Triaje, categorización y enrutamiento con IA |
+| 🤖 **Agentes Inteligentes** | Agentes especializados para operaciones, compras, soporte |
+| 📚 **Base de Conocimiento Empresarial** | Pipeline RAG sobre documentos internos de Brasaland |
+| 📊 **Analítica Predictiva** | Modelos ML para pronóstico de ventas (Random Forest) |
+| 🔄 **Automatización de Flujos** | Incidencia → acción → notificación automatizada |
+| 🖥️ **Apps Full-Stack** | Panel de operaciones, web pública, portal de aplicación |
+| 🔒 **Seguridad y Cumplimiento** | Auditoría NIST AI RMF, OWASP Top 10, telemetría |
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Capa | Tecnologías |
+|------|-------------|
+| **Backend** | Python 3.12+, FastAPI, LangGraph, Celery, Redis, PostgreSQL + pgvector, Qdrant |
+| **Frontend** | Next.js 16 (React 19), Tailwind CSS, TypeScript |
+| **IA y Datos** | scikit-learn, pandas, numpy, FastEmbed, OpenAI API |
+| **Infraestructura** | Docker Compose, uv, MCP |
+
+---
+
+## 🏗️ Arquitectura
+
+```
+Cliente (Next.js / HTML) → API (FastAPI) → Servicios (Celery, RAG, ML) → Datos (PG, Qdrant, Redis)
+```
+
+Ver [architecture.md](./docs/architecture/architecture.md) para detalles completos.
+
+---
+
+## 📁 Estructura del Proyecto
+
+```
+ai-engineering-company-project-monorepo/
+├── .agents/          # Configuración del sistema de agentes IA
+├── agents/           # Patrones y plantillas de agentes
+├── apps/             # Aplicaciones de producción
+├── audit/            # Auditorías de UX/diseño
+├── data/             # Capa de datos (raw, process, pipelines, eval)
+├── docs/             # Documentación centralizada
+│   ├── architecture/ # Arquitectura y decisiones técnicas
+│   ├── context/      # Contexto de empresa y proyecto
+│   ├── guides/       # Guías de desarrollo
+│   ├── reports/      # Reportes técnicos
+│   └── ...
+├── mcps/             # Configuraciones de servidores MCP
+├── memory-bank/      # Memoria persistente de agentes IA
+├── migrations/       # Migraciones de base de datos
+├── packages/         # Paquetes compartidos
+├── scripts/          # Automatización y análisis
+│   └── analysis/     # Scripts de ML (modelos, evaluación)
+├── services/         # Backend (FastAPI, reporting)
+├── skills/           # Skills reutilizables para agentes
+├── src/              # Código TypeScript compartido (@repo/*)
+├── tests/            # Suites de pruebas
+├── uis/              # Interfaces de usuario
+└── workflows/        # Definiciones de flujos de trabajo
+```
+
+Ver [README.md](./README.md) para la estructura completa.
+
+---
+
+## 🚀 Inicio Rápido
+
+```bash
+# Requisitos: Docker, Python 3.12+, Node.js 20+, uv
+
+# 1. Clonar y configurar entorno
+git clone https://github.com/AnthonyPV052/ai-engineering-company-project-monorepo.git
+cd ai-engineering-company-project-monorepo
+cp .env.example .env
+
+# 2. Iniciar servicios backend
+docker compose up -d
+
+# 3. Ejecutar pruebas
+uv run --project services/api pytest
+
+# 4. Iniciar frontend
+cd uis/website && npm install && npm run dev
 ```
 
 ---
 
-## Cómo empezar
+## 📚 Documentación
 
-1. **Usa este repositorio como plantilla** y crea tu propio repo de proyecto.
-2. **Clona** tu repositorio (o ábrelo en Codespaces).
-3. **Reemplaza** `CONTEXT.md` con el contexto completo de tu empresa asignada.
-4. **Revisa** los `README.md` de cada carpeta raíz para entender responsabilidades (`apps/`, `data/`, `skills/`, etc.).
-5. **Empieza a implementar** entregables por hito en `apps/`, reutilizando `packages/shared/` y `data/` según corresponda.
+| Documento | Descripción |
+|-----------|-------------|
+| [architecture.md](./docs/architecture/architecture.md) | Arquitectura del sistema |
+| [decisions.md](./docs/architecture/decisions.md) | Registro de decisiones técnicas (ADRs) |
+| [setup.md](./docs/guides/setup.md) | Guía de instalación y configuración |
+| [deployment.md](./docs/guides/deployment.md) | Estrategia de despliegue |
+| [REORGANIZATION.md](./REORGANIZATION.md) | Propuesta y ejecución de reorganización del repositorio |
+
+---
+
+## 📸 Capturas
+
+> [PENDIENTE: Insertar captura del dashboard de incidencias]
+
+> [PENDIENTE: Insertar captura del backoffice de operaciones]
+
+> [PENDIENTE: Insertar captura del portal de aplicación]
+
+## 🎥 Demo
+
+> [PENDIENTE: Insertar GIF de navegación del backoffice]
+
+> [PENDIENTE: Insertar enlace de video demo]
+
+---
+
+## 🗺️ Roadmap
+
+| Fase | Enfoque | Estado |
+|------|---------|--------|
+| **Fase 1-9** | Fundación, incidencias, RAG, agentes, tiempo real, memoria, frontends, seguridad, telemetría | ✅ Completado |
+| **Fase 10** | Talent Pipeline Tracker | 🔄 En Progreso |
+| **Fase 11-12** | Colaboración multi-agente, CI/CD, despliegue producción | 📅 Planeado |
+
+---
+
+<div align="center">
+  <sub>
+    Construido con ❤️ para el proyecto final de Ingeniería en IA ·
+    <a href="https://4geeksacademy.com">4Geeks Academy</a>
+  </sub>
+</div>
 
 ---
 
